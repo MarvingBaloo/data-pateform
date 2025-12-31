@@ -1,0 +1,118 @@
+# ==============================================================================
+# PROJET : DATA PLATFORM 200k
+# CATEGORIE : TERRAFORM & INFRASTRUCTURE
+# ==============================================================================
+# Dossier local d'installation des plugins/modules (lourd et inutile sur git)
+.terraform/
+
+# Fichiers d'état (State) - CRITIQUE : Contient vos mots de passe et clés en clair
+# NE JAMAIS COMMITER
+*.tfstate
+*.tfstate.*
+*.tfplan
+
+# Variables locales (secrets)
+*.tfvars
+*.auto.tfvars
+# Exception : on peut vouloir commiter example.tfvars, mais par sécurité on ignore tout
+# Sauf si explicitement forcé
+
+# Fichiers de crash
+crash.log
+crash.log.*
+
+# Note : On NE met PAS .terraform.lock.hcl ici.
+# Ce fichier DOIT être versionné pour garantir que toute l'équipe utilise les mêmes versions de providers.
+
+# ==============================================================================
+# CATEGORIE : PYTHON & DATA ENGINEERING
+# ==============================================================================
+# Byte-compiled / Optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environnements virtuels
+.venv/
+venv/
+ENV/
+env/
+
+# Distribution / Packaging
+build/
+dist/
+*.egg-info/
+
+# Unit tests
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ==============================================================================
+# CATEGORIE : OUTILS DATA (DBT, SPARK, AIRFLOW)
+# ==============================================================================
+# dbt (Data Build Tool) - Artefacts de compilation et libs tierces
+dbt_packages/
+target/
+logs/
+
+# Spark / Hive - Metastore local et warehouse
+metastore_db/
+spark-warehouse/
+derby.log
+
+# Airflow - Configuration locale (contient souvent des secrets DB)
+airflow.cfg
+unittests.cfg
+
+# Jupyter Notebooks - Checkpoints
+.ipynb_checkpoints
+
+# ==============================================================================
+# CATEGORIE : KUBERNETES & DOCKER
+# ==============================================================================
+# Kubeconfig local (accès au cluster)
+kubeconfig
+.kube/
+config
+
+# Helm - Charts téléchargés localement
+charts/
+Chart.lock
+
+# Docker
+.dockerignore
+
+# ==============================================================================
+# CATEGORIE : IDE & OS
+# ==============================================================================
+# MacOS
+.DS_Store
+
+# Windows
+Thumbs.db
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# JetBrains (PyCharm, IntelliJ)
+.idea/
+*.iml
+
+# ==============================================================================
+# CATEGORIE : SECURITE & SECRETS (Ceinture et bretelles)
+# ==============================================================================
+# Fichiers d'environnement
+.env
+.env.*
+
+# Clés privées
+*.pem
+*.key
+*.p12
+*.jks
+
+# Fichiers de backup temporaires
+*.bak
+*.swp
